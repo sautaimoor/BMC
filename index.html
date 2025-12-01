@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolan Medical College Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: rgb(0, 114, 211);
+            --secondary: rgba(37, 150, 190);
+            --accent: #FF6B35;
+            --dark-bg: #0A1F1C;
+            --light-bg: #f8f9fa;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: #e0e6ed;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --info: #17a2b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            font-size: 14px;
+        }
+
+        /* Header Styles */
+        .header-container {
+            background: linear-gradient(135deg, var(--primary) 0%, #0056b3 100%);
+            color: white;
+            padding: 10px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .top-bar {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 8px 0;
+            font-size: 12px;
+        }
+
+        .top-bar-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 5px;
+            color: var(--secondary);
+        }
+
+        .main-header {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-container {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .college-info h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .college-info p {
+            font-size: 13px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .college-info p i {
+            color: var(--secondary);
+        }
+
+        /* Navigation Menu */
+        .nav-container {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 18px 24px;
+            background: transparent;
+            border: none;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-tab:hover {
+            background: rgba(0, 114, 211, 0.05);
+            color: var(--primary);
+        }
+
+        .nav-tab.active {
+            background: rgba(0, 114, 211, 0.1);
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .nav-tab i {
+            font-size: 16px;
+        }
+
+        /* Main Content Area */
+        .main-container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+            min-height: calc(100vh - 250px);
+        }
+
+        /* Content Management */
+        .main-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin: 20px 0;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .form-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 22px;
+            color: var(--text-dark);
+        }
+
+        .form-title i {
+            color: var(--primary);
+        }
+
+        .unique-id {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        label i {
+            color: var(--primary);
+            margin-right: 5px;
+            width: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-dark);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 114, 211, 0.1);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%230072d3' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            background-size: 12px;
+            padding-right: 40px;
+        }
+
+        .photo-upload {
+            border: 2px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .photo-upload:hover {
+            border-color: var(--primary);
+            background: rgba(0, 114, 211, 0.05);
+        }
+
+        .photo-upload i {
+            font-size: 40px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 114, 211, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Module Styles */
+        .module-container {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .module-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 20px;
+            color: var(--text-dark);
+        }
+
+        .module-title i {
+            color: var(--primary);
+        }
+
+        /* Alert Styles */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            color: #856404;
+        }
+
+        .alert-info {
+            background: rgba(23, 162, 184, 0.1);
+            border: 1px solid rgba(23, 162, 184, 0.3);
+            color: #0c5460;
+        }
+
+        /* Grid Layout */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .module-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .module-card-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .module-card-label {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .data-table th {
+            background: rgba(0, 114, 211, 0.1);
+            color: var(--primary);
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table tr:hover {
+            background: rgba(0, 114, 211, 0.05);
+        }
+
+        /* Status Badges */
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-present {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+
+        .status-absent {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .status-paid {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+        }
+
+        .status-unpaid {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--warning);
+        }
+
+        .status-approved {
+            background: rgba(23, 162, 184, 0.1);
+            color: var(--info);
+        }
+
+        /* Dashboard Specific */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 25px;
+        }
+
+        .quick-actions {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            width: 100%;
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 114, 211, 0.05);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .action-btn i {
+            font-size: 20px;
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 114, 211, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Attendance Specific */
+        .attendance-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .qr-scanner-container {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px dashed var(--border-color);
+            margin: 20px 0;
+        }
+
+        /* Search Box */
+        .search-filter-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+
+        /* Form Row */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section h4 i {
+            color: var(--secondary);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 13px;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .attendance-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .search-filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-container">
+        <div class="top-bar">
+            <div class="top-bar-content">
+                <div class="contact-info">
+                    <span><i class="fas fa-map-marker-alt"></i> BMCH Complex Brewery Road, Quetta, Balochistan Pakistan</span>
+                    <span><i class="fas fa-phone"></i> +92-81-9213070</span>
+                    <span><i class="fas fa-fax"></i> +92-81-9213071</span>
+                </div>
+                <div class="contact-info">
+                    <span><i class="fas fa-envelope"></i> principal@bmc.edu.pk</span>
+                </div>
+            </div>
+        </div>
+        <div class="main-header">
+            <div class="logo-section">
+                <div class="logo-container">
+                    <div class="logo-placeholder">
+                        <span>BMC</span>
+                    </div>
+                </div>
+                <div class="college-info">
+                    <h1>Bolan Medical College</h1>
+                    <p>
+                        <i class="fas fa-map-marker-alt"></i> BMCH Complex, Quetta, Balochistan
+                        <i class="fas fa-star" style="color: gold; margin-left: 10px;"></i> Established: 1972
+                    </p>
+                </div>
+            </div>
+            <div class="user-profile">
+                <div class="user-avatar" style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer;">
+                    AJ
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="nav-container">
+        <nav class="main-nav">
+            <button class="nav-tab active" data-target="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </button>
+            <button class="nav-tab" data-target="students">
+                <i class="fas fa-user-graduate"></i> Student
+            </button>
+            <button class="nav-tab" data-target="teachers">
+                <i class="fas fa-chalkboard-teacher"></i> Teachers/Staff
+            </button>
+            <button class="nav-tab" data-target="attendance">
+                <i class="fas fa-calendar-check"></i> Attendance
+            </button>
+            <button class="nav-tab" data-target="admissions">
+                <i class="fas fa-file-signature"></i> Admissions
+            </button>
+            <button class="nav-tab" data-target="hostel">
+                <i class="fas fa-bed"></i> Hostel
+            </button>
+            <button class="nav-tab" data-target="fees">
+                <i class="fas fa-money-check-dollar"></i> Fee Submission
+            </button>
+            <button class="nav-tab" data-target="hr">
+                <i class="fas fa-users-cog"></i> HR Management
+            </button>
+            <button class="nav-tab" data-target="assets">
+                <i class="fas fa-laptop-medical"></i> Assets
+            </button>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-container">
+        <!-- DASHBOARD CONTENT -->
+        <div id="dashboard" class="main-content active">
+            <div class="dashboard-grid">
+                <div>
+                    <!-- Quick Stats -->
+                    <div class="module-grid">
+                        <div class="module-card">
+                            <div class="module-card-title">
+                                <i class="fas fa-user-graduate"></i>
+                                <span>Total Students</span>
+                            </div>
+                            <div class="module-card-value">1,847</div>
+                            <div class="module-card-label">MBBS: 1,200 | BDS: 400 | Nursing: 247</div>
+                        </div>
+                        <div class="module-card">
+                            <div class="module-card-title">
+                                <i class="fas fa-user-md"></i>
+                                <span>Medical Staff</span>
+                            </div>
+                            <div class="module-card-value">578</div>
+                            <div class="module-card-label">Doctors + 500 Support Staff</div>
+                        </div>
+                        <div class="module-card">
+                            <div class="module-card-title">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Attendance %</span>
+                            </div>
+                            <div class="module-card-value">78.5%</div>
+                            <div class="module-card-label">317 students below 75%</div>
+                        </div>
+                        <div class="module-card">
+                            <div class="module-card-title">
+                                <i class="fas fa-money-check-alt"></i>
+                                <span>Fee Collection</span>
+                            </div>
+                            <div class="module-card-value">PKR 84.2M</div>
+                            <div class="module-card-label">92% of annual target</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="showSection('students')">
+                                <i class="fas fa-user-plus"></i>
+                                <div>
+                                    <div>Add Student</div>
+                                    <small>Register new student</small>
+                                </div>
+                            </button>
+                            <button class="action-btn" onclick="showSection('teachers')">
+                                <i class="fas fa-user-tie"></i>
+                                <div>
+                                    <div>Add Staff</div>
+                                    <small>Faculty or support staff</small>
+                                </div>
+                            </button>
+                            <button class="action-btn" onclick="showSection('attendance')">
+                                <i class="fas fa-qrcode"></i>
+                                <div>
+                                    <div>Mark Attendance</div>
+                                    <small>Bulk QR scanning</small>
+                                </div>
+                            </button>
+                            <button class="action-btn" onclick="showSection('fees')">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <div>
+                                    <div>Generate Challan</div>
+                                    <small>Fee payment slip</small>
+                                </div>
+                            </button>
+                            <button class="action-btn" onclick="showSection('hostel')">
+                                <i class="fas fa-bed"></i>
+                                <div>
+                                    <div>Allocate Room</div>
+                                    <small>Hostel management</small>
+                                </div>
+                            </button>
+                            <button class="action-btn" onclick="showSection('assets')">
+                                <i class="fas fa-laptop-medical"></i>
+                                <div>
+                                    <div>Add Asset</div>
+                                    <small>Equipment registration</small>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities -->
+                    <div class="module-container">
+                        <h4><i class="fas fa-history"></i> Recent Activities</h4>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Activity</th>
+                                    <th>User</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10:30 AM</td>
+                                    <td>New student registration - Ali Ahmed</td>
+                                    <td>Admin Javed</td>
+                                    <td><span class="status-badge status-approved">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>09:15 AM</td>
+                                    <td>Attendance marked for Anatomy class (85 students)</td>
+                                    <td>Dr. Ahmed Khan</td>
+                                    <td><span class="status-badge status-approved">Completed</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Yesterday</td>
+                                    <td>Fee payment - PKR 150,000 received</td>
+                                    <td>Accounts Dept</td>
+                                    <td><span class="status-badge status-approved">Completed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Announcements -->
+                    <div class="module-container">
+                        <h4><i class="fas fa-bullhorn"></i> Announcements</h4>
+                        <div style="margin-top: 15px;">
+                            <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid var(--success);">
+                                <div style="font-weight: bold; color: var(--text-dark);">MDCAT 2023 Results</div>
+                                <small style="color: var(--text-light);">Final merit list to be displayed on Dec 15</small>
+                            </div>
+                            <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid var(--primary);">
+                                <div style="font-weight: bold; color: var(--text-dark);">Winter Vacations</div>
+                                <small style="color: var(--text-light);">Dec 20, 2023 - Jan 5, 2024</small>
+                            </div>
+                            <div style="padding: 12px; background: #f8f9fa; border-radius: 8px; border-left: 3px solid var(--warning);">
+                                <div style="font-weight: bold; color: var(--text-dark);">Final Exams</div>
+                                <small style="color: var(--text-light);">Starting Feb 1, 2024</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Status -->
+                    <div class="module-container" style="margin-top: 20px;">
+                        <h4><i class="fas fa-server"></i> System Status</h4>
+                        <div style="margin-top: 15px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-color);">
+                                <span>Student Database</span>
+                                <span style="color: var(--success); font-weight: bold;">Online</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-color);">
+                                <span>Fee System</span>
+                                <span style="color: var(--success); font-weight: bold;">Online</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-color);">
+                                <span>BMC Hospital Sync</span>
+                                <span style="color: var(--success); font-weight: bold;">Connected</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                <span>Other Hospitals</span>
+                                <span style="color: var(--danger); font-weight: bold;">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENT REGISTRATION FORM -->
+        <div id="students" class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <div class="form-title">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Student Registration - Bolan Medical College</span>
+                    </div>
+                    <div class="unique-id" id="studentIdDisplay">BMC-STU-2023-001</div>
+                </div>
+                
+                <form id="studentForm" onsubmit="event.preventDefault(); saveStudent();">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="studentName"><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" id="studentName" class="form-control" placeholder="Enter full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fatherName"><i class="fas fa-user-friends"></i> Father's Name *</label>
+                            <input type="text" id="fatherName" class="form-control" placeholder="Father's name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentCNIC"><i class="fas fa-id-card"></i> CNIC/B-Form *</label>
+                            <input type="text" id="studentCNIC" class="form-control" placeholder="XXXXX-XXXXXXX-X" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentDOB"><i class="fas fa-birthday-cake"></i> Date of Birth *</label>
+                            <input type="date" id="studentDOB" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentGender"><i class="fas fa-venus-mars"></i> Gender *</label>
+                            <select id="studentGender" class="form-control" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bloodGroup"><i class="fas fa-tint"></i> Blood Group</label>
+                            <select id="bloodGroup" class="form-control">
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="B+">B+</option>
+                                <option value="O+">O+</option>
+                                <option value="AB+">AB+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentContact"><i class="fas fa-phone"></i> Contact Number *</label>
+                            <input type="tel" id="studentContact" class="form-control" placeholder="03XX-XXXXXXX" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="studentEmail" class="form-control" placeholder="student@bmc.edu.pk">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="permanentAddress"><i class="fas fa-map-marker-alt"></i> Permanent Address *</label>
+                            <textarea id="permanentAddress" class="form-control" rows="2" placeholder="Complete address with city and district" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentDistrict"><i class="fas fa-map"></i> District *</label>
+                            <select id="studentDistrict" class="form-control" required>
+                                <option value="">Select District</option>
+                                <option value="quetta">Quetta</option>
+                                <option value="kalat">Kalat</option>
+                                <option value="khuzdar">Khuzdar</option>
+                                <option value="other">Other Balochistan</option>
+                                <option value="other_pakistan">Other Pakistan</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="program"><i class="fas fa-graduation-cap"></i> Program *</label>
+                            <select id="program" class="form-control" required>
+                                <option value="">Select Program</option>
+                                <option value="mbbs">MBBS</option>
+                                <option value="bds">BDS</option>
+                                <option value="nursing">BS Nursing</option>
+                                <option value="dpt">DPT</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="admissionYear"><i class="fas fa-calendar-alt"></i> Year of Admission *</label>
+                            <select id="admissionYear" class="form-control" required>
+                                <option value="">Select Year</option>
+                                <option value="2023">2023</option>
+                                <option value="2022">2022</option>
+                                <option value="2021">2021</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mdcatScore"><i class="fas fa-chart-line"></i> MDCAT Score</label>
+                            <input type="number" id="mdcatScore" class="form-control" placeholder="Enter MDCAT score" min="0" max="200">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fscMarks"><i class="fas fa-percentage"></i> F.Sc Marks (%)</label>
+                            <input type="number" id="fscMarks" class="form-control" placeholder="F.Sc percentage" step="0.01" min="0" max="100">
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-camera"></i> Student Photograph *</label>
+                            <div class="photo-upload" onclick="document.getElementById('studentPhoto').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div>Click to upload passport size photo</div>
+                                <small>Max size: 2MB | Format: JPG/PNG | White background preferred</small>
+                                <input type="file" id="studentPhoto" accept="image/*" style="display: none;" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hostelRequired"><i class="fas fa-bed"></i> Hostel Required?</label>
+                            <select id="hostelRequired" class="form-control">
+                                <option value="no">No</option>
+                                <option value="yes">Yes (Non-Quetta residents only)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('studentForm')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Student Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Student Records Table -->
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-list"></i>
+                        <span>Student Records</span>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students...">
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Program</th>
+                            <th>Year</th>
+                            <th>Contact</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BMC-STU-2023-001</td>
+                            <td>Ali Ahmed</td>
+                            <td>MBBS</td>
+                            <td>1st Year</td>
+                            <td>0312-3456789</td>
+                            <td><span class="status-badge status-approved">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>BMC-STU-2023-002</td>
+                            <td>Fatima Khan</td>
+                            <td>BDS</td>
+                            <td>1st Year</td>
+                            <td>0333-4567890</td>
+                            <td><span class="status-badge status-approved">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>BMC-STU-2022-045</td>
+                            <td>Mohammed Raza</td>
+                            <td>MBBS</td>
+                            <td>2nd Year</td>
+                            <td>0300-1234567</td>
+                            <td><span class="status-badge status-pending">Fee Due</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TEACHERS/STAFF REGISTRATION FORM -->
+        <div id="teachers" class="main-content">
+            <div class="form-container">
+                <div class="form-header">
+                    <div class="form-title">
+                        <i class="fas fa-user-md"></i>
+                        <span>Faculty/Staff Registration - Bolan Medical College</span>
+                    </div>
+                    <div class="unique-id" id="staffIdDisplay">BMC-EMP-2023-001</div>
+                </div>
+                
+                <form id="teacherForm" onsubmit="event.preventDefault(); saveStaff();">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="staffName"><i class="fas fa-user"></i> Full Name *</label>
+                            <input type="text" id="staffName" class="form-control" placeholder="Enter full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="staffType"><i class="fas fa-user-tag"></i> Staff Type *</label>
+                            <select id="staffType" class="form-control" required onchange="togglePMDCField()">
+                                <option value="">Select Type</option>
+                                <option value="doctor">Medical Doctor</option>
+                                <option value="professor">Professor</option>
+                                <option value="lecturer">Lecturer</option>
+                                <option value="nurse">Nursing Staff</option>
+                                <option value="technician">Lab Technician</option>
+                                <option value="admin">Administrative</option>
+                                <option value="support">Support Staff</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="department"><i class="fas fa-building"></i> Department *</label>
+                            <select id="department" class="form-control" required>
+                                <option value="">Select Department</option>
+                                <option value="anatomy">Anatomy</option>
+                                <option value="physiology">Physiology</option>
+                                <option value="biochemistry">Biochemistry</option>
+                                <option value="medicine">Medicine</option>
+                                <option value="surgery">Surgery</option>
+                                <option value="pediatrics">Pediatrics</option>
+                                <option value="admin">Administration</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="designation"><i class="fas fa-id-badge"></i> Designation *</label>
+                            <input type="text" id="designation" class="form-control" placeholder="Professor, Assistant Professor, etc." required>
+                        </div>
+                        
+                        <div class="form-group" id="pmdcField" style="display: none;">
+                            <label for="pmdcNumber"><i class="fas fa-id-card"></i> PMDC Registration No. *</label>
+                            <input type="text" id="pmdcNumber" class="form-control" placeholder="Required for medical staff">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="qualification"><i class="fas fa-graduation-cap"></i> Highest Qualification *</label>
+                            <input type="text" id="qualification" class="form-control" placeholder="MBBS, FCPS, PhD, MS, etc." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="specialization"><i class="fas fa-stethoscope"></i> Specialization</label>
+                            <input type="text" id="specialization" class="form-control" placeholder="Cardiology, Neurology, etc.">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="joiningDate"><i class="fas fa-calendar-plus"></i> Joining Date *</label>
+                            <input type="date" id="joiningDate" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="staffCNIC"><i class="fas fa-id-card"></i> CNIC *</label>
+                            <input type="text" id="staffCNIC" class="form-control" placeholder="XXXXX-XXXXXXX-X" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="staffContact"><i class="fas fa-phone"></i> Contact Number *</label>
+                            <input type="tel" id="staffContact" class="form-control" placeholder="03XX-XXXXXXX" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="staffEmail"><i class="fas fa-envelope"></i> Email Address *</label>
+                            <input type="email" id="staffEmail" class="form-control" placeholder="staff@bmc.edu.pk" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="assignedHospital"><i class="fas fa-hospital"></i> Assigned Hospital *</label>
+                            <select id="assignedHospital" class="form-control" required>
+                                <option value="">Select Hospital</option>
+                                <option value="bmc">Bolan Medical Complex (BMC)</option>
+                                <option value="cmh">Combined Military Hospital</option>
+                                <option value="sandeman">Sandeman Provincial Hospital</option>
+                                <option value="children">Children Hospital</option>
+                                <option value="college">College Campus Only</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="salaryGrade"><i class="fas fa-money-bill-wave"></i> Salary Grade</label>
+                            <select id="salaryGrade" class="form-control">
+                                <option value="">Select Grade</option>
+                                <option value="BPS-17">BPS-17</option>
+                                <option value="BPS-18">BPS-18</option>
+                                <option value="BPS-19">BPS-19</option>
+                                <option value="BPS-20">BPS-20</option>
+                                <option value="contract">Contract Basis</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-camera"></i> Staff Photograph *</label>
+                            <div class="photo-upload" onclick="document.getElementById('staffPhoto').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <div>Click to upload passport size photo</div>
+                                <small>Max size: 2MB | Format: JPG/PNG | Professional attire</small>
+                                <input type="file" id="staffPhoto" accept="image/*" style="display: none;" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm('teacherForm')">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Staff Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Staff Records Table -->
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-users"></i>
+                        <span>Staff Records</span>
+                    </div>
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search staff...">
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Emp ID</th>
+                            <th>Name</th>
+                            <th>Designation</th>
+                            <th>Department</th>
+                            <th>Hospital</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BMC-EMP-2023-001</td>
+                            <td>Dr. Ahmed Khan</td>
+                            <td>Professor of Medicine</td>
+                            <td>Medicine</td>
+                            <td>BMC</td>
+                            <td><span class="status-badge status-approved">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>BMC-EMP-2023-002</td>
+                            <td>Dr. Fatima Zehra</td>
+                            <td>Associate Professor</td>
+                            <td>Pediatrics</td>
+                            <td>CMH</td>
+                            <td><span class="status-badge status-approved">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>BMC-EMP-2022-045</td>
+                            <td>Mr. Javed Ali</td>
+                            <td>Lab Technician</td>
+                            <td>Pathology</td>
+                            <td>BMC</td>
+                            <td><span class="status-badge status-pending">On Leave</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ATTENDANCE CONTENT -->
+        <div id="attendance" class="main-content">
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Attendance Management System</span>
+                    </div>
+                    <div class="btn btn-primary" onclick="startQRScanner()">
+                        <i class="fas fa-qrcode"></i> Scan QR Codes
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Challenge:</strong> 300+ students per lecture make manual attendance marking impossible. 
+                        Using QR code scanning for bulk attendance marking.
+                    </div>
+                </div>
+
+                <div class="attendance-summary">
+                    <div class="summary-card">
+                        <div style="font-size: 32px; font-weight: bold; color: var(--success);">85%</div>
+                        <div style="color: var(--text-light);">Present Today</div>
+                    </div>
+                    <div class="summary-card">
+                        <div style="font-size: 32px; font-weight: bold; color: var(--danger);">15%</div>
+                        <div style="color: var(--text-light);">Absent Today</div>
+                    </div>
+                    <div class="summary-card">
+                        <div style="font-size: 32px; font-weight: bold; color: var(--warning);">22%</div>
+                        <div style="color: var(--text-light);">Below 75% Threshold</div>
+                    </div>
+                    <div class="summary-card">
+                        <div style="font-size: 32px; font-weight: bold; color: var(--primary);">317</div>
+                        <div style="color: var(--text-light);">Total Students</div>
+                    </div>
+                </div>
+
+                <!-- QR Scanner Interface -->
+                <div class="qr-scanner-container" id="qrScanner" style="display: none;">
+                    <i class="fas fa-camera fa-3x" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <h4>QR Code Scanner Active</h4>
+                    <p>Scan student ID cards for automatic attendance marking</p>
+                    <div style="margin: 20px 0; padding: 20px; background: white; border-radius: 10px;">
+                        <div id="scannedCount" style="font-size: 24px; font-weight: bold; color: var(--primary);">0</div>
+                        <div>Students scanned</div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="stopQRScanner()">Stop Scanning</button>
+                </div>
+
+                <!-- Manual Entry Form -->
+                <div class="form-container">
+                    <h4><i class="fas fa-edit"></i> Manual Attendance Entry</h4>
+                    <div class="form-row">
+                        <div>
+                            <label>Roll Number</label>
+                            <input type="text" class="form-control" placeholder="Enter roll number">
+                        </div>
+                        <div>
+                            <label>Status</label>
+                            <select class="form-control">
+                                <option value="present">Present</option>
+                                <option value="absent">Absent</option>
+                                <option value="late">Late</option>
+                                <option value="leave">On Leave</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Subject</label>
+                            <select class="form-control">
+                                <option>Anatomy</option>
+                                <option>Physiology</option>
+                                <option>Biochemistry</option>
+                                <option>Pharmacology</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Mark Attendance</button>
+                </div>
+
+                <!-- Attendance Records Table -->
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Roll No</th>
+                            <th>Name</th>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Attendance %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>BMC2023001</td>
+                            <td>Ali Ahmed</td>
+                            <td>2023-11-15</td>
+                            <td>Anatomy</td>
+                            <td><span class="status-badge status-present">Present</span></td>
+                            <td>88%</td>
+                        </tr>
+                        <tr>
+                            <td>BMC2023002</td>
+                            <td>Fatima Khan</td>
+                            <td>2023-11-15</td>
+                            <td>Anatomy</td>
+                            <td><span class="status-badge status-absent">Absent</span></td>
+                            <td>67% <span style="color: var(--danger);">⚠</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ADMISSIONS CONTENT -->
+        <div id="admissions" class="main-content">
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-file-signature"></i>
+                        <span>Admissions Management</span>
+                    </div>
+                    <div class="btn btn-primary" onclick="newAdmission()">
+                        <i class="fas fa-plus"></i> New Admission
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Current Process:</strong> Manual data entry leads to redundancies. Difficult to search for old student data. 
+                        <strong>Solution:</strong> Digital database with search and filtering capabilities.
+                    </div>
+                </div>
+
+                <!-- New Admission Form -->
+                <div class="form-container">
+                    <div class="form-header">
+                        <div class="form-title">
+                            <i class="fas fa-user-plus"></i>
+                            <span>New Admission Form</span>
+                        </div>
+                        <div class="unique-id">BMC-APP-2023-001</div>
+                    </div>
+                    
+                    <form onsubmit="event.preventDefault(); submitAdmission();">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="applicantName"><i class="fas fa-user"></i> Applicant Name *</label>
+                                <input type="text" id="applicantName" class="form-control" placeholder="Full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="applicantCNIC"><i class="fas fa-id-card"></i> CNIC/B-Form *</label>
+                                <input type="text" id="applicantCNIC" class="form-control" placeholder="XXXXX-XXXXXXX-X" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="applicantDistrict"><i class="fas fa-map"></i> District *</label>
+                                <select id="applicantDistrict" class="form-control" required>
+                                    <option value="">Select District</option>
+                                    <option value="quetta">Quetta</option>
+                                    <option value="kalat">Kalat</option>
+                                    <option value="khuzdar">Khuzdar</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="programChoice"><i class="fas fa-graduation-cap"></i> Program Choice *</label>
+                                <select id="programChoice" class="form-control" required>
+                                    <option value="">Select Program</option>
+                                    <option value="mbbs">MBBS</option>
+                                    <option value="bds">BDS</option>
+                                    <option value="nursing">BS Nursing</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="mdcatScoreApp"><i class="fas fa-chart-line"></i> MDCAT Score *</label>
+                                <input type="number" id="mdcatScoreApp" class="form-control" placeholder="0-200" required min="0" max="200">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fscMarksApp"><i class="fas fa-percentage"></i> F.Sc Marks (%) *</label>
+                                <input type="number" id="fscMarksApp" class="form-control" placeholder="0-100" required min="0" max="100" step="0.01">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="matricMarks"><i class="fas fa-percentage"></i> Matric Marks (%) *</label>
+                                <input type="number" id="matricMarks" class="form-control" placeholder="0-100" required min="0" max="100" step="0.01">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="quota"><i class="fas fa-users"></i> Quota *</label>
+                                <select id="quota" class="form-control" required>
+                                    <option value="">Select Quota</option>
+                                    <option value="open">Open Merit</option>
+                                    <option value="balochistan">Balochistan Domicile</option>
+                                    <option value="disable">Disable Quota</option>
+                                    <option value="sports">Sports Quota</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Submit Application
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Merit List -->
+                <div class="module-container">
+                    <div class="module-header">
+                        <div class="module-title">
+                            <i class="fas fa-list-ol"></i>
+                            <span>Merit List - MBBS 2023</span>
+                        </div>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-print"></i> Print List
+                        </button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Merit #</th>
+                                <th>App ID</th>
+                                <th>Name</th>
+                                <th>MDCAT</th>
+                                <th>F.Sc %</th>
+                                <th>Aggregate</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>BMC-APP-2023-001</td>
+                                <td>Ahmed Raza</td>
+                                <td>185/200</td>
+                                <td>92%</td>
+                                <td>88.5%</td>
+                                <td><span class="status-badge status-approved">Selected</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>BMC-APP-2023-002</td>
+                                <td>Sana Ullah</td>
+                                <td>178/200</td>
+                                <td>89%</td>
+                                <td>83.5%</td>
+                                <td><span class="status-badge status-approved">Selected</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>BMC-APP-2023-003</td>
+                                <td>Fatima Bibi</td>
+                                <td>172/200</td>
+                                <td>91%</td>
+                                <td>81.5%</td>
+                                <td><span class="status-badge status-pending">Waiting</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- HOSTEL MANAGEMENT CONTENT -->
+        <div id="hostel" class="main-content">
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-bed"></i>
+                        <span>Hostel Management System</span>
+                    </div>
+                    <div class="btn btn-primary" onclick="allocateRoom()">
+                        <i class="fas fa-plus"></i> Allocate Room
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Challenges:</strong> 
+                        1. One student nominated by several students as roommate
+                        2. Manual data makes finding room availability difficult
+                        3. Priority for non-Quetta district students
+                    </div>
+                </div>
+
+                <!-- Room Allocation Form -->
+                <div class="form-container">
+                    <div class="form-header">
+                        <div class="form-title">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Room Allocation Form</span>
+                        </div>
+                        <div class="unique-id">BMC-HST-2023-001</div>
+                    </div>
+                    
+                    <form onsubmit="event.preventDefault(); submitRoomAllocation();">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="studentRollHostel"><i class="fas fa-user-graduate"></i> Student Roll Number *</label>
+                                <input type="text" id="studentRollHostel" class="form-control" placeholder="Enter roll number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="hostelBlock"><i class="fas fa-building"></i> Hostel Block *</label>
+                                <select id="hostelBlock" class="form-control" required>
+                                    <option value="">Select Block</option>
+                                    <option value="boys_a">Boys Hostel A</option>
+                                    <option value="boys_b">Boys Hostel B</option>
+                                    <option value="girls">Girls Hostel</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="roomType"><i class="fas fa-door-closed"></i> Room Type *</label>
+                                <select id="roomType" class="form-control" required>
+                                    <option value="">Select Type</option>
+                                    <option value="single">Single</option>
+                                    <option value="double">Double</option>
+                                    <option value="triple">Triple</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="roomNumber"><i class="fas fa-hashtag"></i> Room Number *</label>
+                                <select id="roomNumber" class="form-control" required>
+                                    <option value="">Select Room</option>
+                                    <option value="a101">A-101</option>
+                                    <option value="a102">A-102</option>
+                                    <option value="b201">B-201</option>
+                                    <option value="b202">B-202</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="roommatePreference"><i class="fas fa-user-friends"></i> Roommate Preference</label>
+                                <input type="text" id="roommatePreference" class="form-control" placeholder="Optional roommate roll number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="allocationDate"><i class="fas fa-calendar"></i> Allocation Date *</label>
+                                <input type="date" id="allocationDate" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="hostelFee"><i class="fas fa-money-bill"></i> Hostel Fee *</label>
+                                <div class="form-control" style="background: #f8f9fa;">
+                                    <strong>PKR 45,000</strong> per semester
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Allocate Room
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Room Availability -->
+                <div class="module-container">
+                    <div class="module-header">
+                        <div class="module-title">
+                            <i class="fas fa-door-open"></i>
+                            <span>Room Availability</span>
+                        </div>
+                        <div class="btn btn-secondary">
+                            <i class="fas fa-sync"></i> Refresh
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Room No</th>
+                                <th>Block</th>
+                                <th>Type</th>
+                                <th>Capacity</th>
+                                <th>Occupied</th>
+                                <th>Available</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>A-101</td>
+                                <td>Boys Hostel A</td>
+                                <td>Double</td>
+                                <td>2</td>
+                                <td>2</td>
+                                <td>0</td>
+                                <td><span class="status-badge status-absent">Full</span></td>
+                            </tr>
+                            <tr>
+                                <td>B-205</td>
+                                <td>Boys Hostel B</td>
+                                <td>Single</td>
+                                <td>1</td>
+                                <td>0</td>
+                                <td>1</td>
+                                <td><span class="status-badge status-present">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>G-101</td>
+                                <td>Girls Hostel</td>
+                                <td>Double</td>
+                                <td>2</td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td><span class="status-badge status-pending">Partially Full</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- FEE SUBMISSION CONTENT -->
+        <div id="fees" class="main-content">
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-money-check-dollar"></i>
+                        <span>Fee Submission System</span>
+                    </div>
+                    <div class="btn btn-primary" onclick="generateChallan()">
+                        <i class="fas fa-file-invoice"></i> Generate Challan
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Current Issues:</strong>
+                        1. Manual receipt writing and ledger maintenance
+                        2. No digital payment system
+                        3. Upgradation data not shared with student affairs
+                        4. Manual defaulter tracking
+                    </div>
+                </div>
+
+                <!-- Fee Challan Generation -->
+                <div class="form-container">
+                    <div class="form-header">
+                        <div class="form-title">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <span>Generate Fee Challan</span>
+                        </div>
+                        <div class="unique-id">BMC-CHL-2023-001</div>
+                    </div>
+                    
+                    <form onsubmit="event.preventDefault(); submitFeeChallan();">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="challanStudent"><i class="fas fa-user-graduate"></i> Student Roll Number *</label>
+                                <input type="text" id="challanStudent" class="form-control" placeholder="Enter roll number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="feeType"><i class="fas fa-money-check-alt"></i> Fee Type *</label>
+                                <select id="feeType" class="form-control" required>
+                                    <option value="">Select Fee Type</option>
+                                    <option value="tuition">Tuition Fee</option>
+                                    <option value="hostel">Hostel Fee</option>
+                                    <option value="library">Library Fee</option>
+                                    <option value="examination">Examination Fee</option>
+                                    <option value="other">Other Charges</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="semester"><i class="fas fa-calendar-alt"></i> Semester *</label>
+                                <select id="semester" class="form-control" required>
+                                    <option value="">Select Semester</option>
+                                    <option value="1">1st Semester</option>
+                                    <option value="2">2nd Semester</option>
+                                    <option value="3">3rd Semester</option>
+                                    <option value="4">4th Semester</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="challanAmount"><i class="fas fa-money-bill-wave"></i> Amount (PKR) *</label>
+                                <input type="number" id="challanAmount" class="form-control" placeholder="Enter amount in PKR" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dueDate"><i class="fas fa-calendar-times"></i> Due Date *</label>
+                                <input type="date" id="dueDate" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="paymentMethod"><i class="fas fa-credit-card"></i> Payment Method *</label>
+                                <select id="paymentMethod" class="form-control" required>
+                                    <option value="">Select Method</option>
+                                    <option value="bank_draft">Bank Draft</option>
+                                    <option value="cash">Cash</option>
+                                    <option value="bank_transfer">Bank Transfer</option>
+                                    <option value="easypaisa">EasyPaisa</option>
+                                    <option value="jazzcash">JazzCash</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-print"></i> Generate & Print Challan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Fee Records -->
+                <div class="module-container">
+                    <div class="module-header">
+                        <div class="module-title">
+                            <i class="fas fa-history"></i>
+                            <span>Recent Fee Transactions</span>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search by roll number...">
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Challan No</th>
+                                <th>Student Name</th>
+                                <th>Fee Type</th>
+                                <th>Amount (PKR)</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Receipt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BMC-FEE-2023-001</td>
+                                <td>Ali Ahmed</td>
+                                <td>Tuition Fee</td>
+                                <td>PKR 150,000</td>
+                                <td>2023-12-31</td>
+                                <td><span class="status-badge status-paid">Paid</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>BMC-FEE-2023-002</td>
+                                <td>Fatima Khan</td>
+                                <td>Hostel Fee</td>
+                                <td>PKR 45,000</td>
+                                <td>2023-11-30</td>
+                                <td><span class="status-badge status-unpaid">Overdue</span></td>
+                                <td>
+                                    <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">
+                                        <i class="fas fa-money-bill"></i> Pay
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>BMC-FEE-2023-003</td>
+                                <td>Mohammed Raza</td>
+                                <td>Library Fee</td>
+                                <td>PKR 15,000</td>
+                                <td>2023-12-15</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>
+                                    <button class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">
+                                        <i class="fas fa-print"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- HR MANAGEMENT CONTENT -->
+        <div id="hr" class="main-content">
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-users-cog"></i>
+                        <span>HR Management System</span>
+                    </div>
+                    <div class="btn btn-primary" onclick="addEmployee()">
+                        <i class="fas fa-user-plus"></i> Add Employee
+                    </div>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div>
+                        <strong>Current System:</strong>
+                        1. 578 Doctors + 500 other employees across 4 hospitals
+                        2. Health department attendance app marks attendance in BMC only
+                        3. Staff from other 3 hospitals face difficulty
+                        4. Leaves managed through simple forms
+                    </div>
+                </div>
+
+                <!-- Add Employee Form -->
+                <div class="form-container">
+                    <div class="form-header">
+                        <div class="form-title">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Add New Employee</span>
+                        </div>
+                        <div class="unique-id">BMC-EMP-NEW-001</div>
+                    </div>
+                    
+                    <form onsubmit="event.preventDefault(); submitEmployee();">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="empName"><i class="fas fa-user"></i> Employee Name *</label>
+                                <input type="text" id="empName" class="form-control" placeholder="Full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="empType"><i class="fas fa-user-tag"></i> Employee Type *</label>
+                                <select id="empType" class="form-control" required>
+                                    <option value="">Select Type</option>
+                                    <option value="doctor">Medical Doctor</option>
+                                    <option value="nurse">Nursing Staff</option>
+                                    <option value="technician">Lab Technician</option>
+                                    <option value="admin">Administrative</option>
+                                    <option value="support">Support Staff</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="empDepartment"><i class="fas fa-building"></i> Department *</label>
+                                <select id="empDepartment" class="form-control" required>
+                                    <option value="">Select Department</option>
+                                    <option value="medicine">Medicine</option>
+                                    <option value="surgery">Surgery</option>
+                                    <option value="pediatrics">Pediatrics</option>
+                                    <option value="admin">Administration</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="empDesignation"><i class="fas fa-id-badge"></i> Designation *</label>
+                                <input type="text" id="empDesignation" class="form-control" placeholder="Designation" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="empHospital"><i class="fas fa-hospital"></i> Assigned Hospital *</label>
+                                <select id="empHospital" class="form-control" required>
+                                    <option value="">Select Hospital</option>
+                                    <option value="bmc">Bolan Medical Complex</option>
+                                    <option value="cmh">Combined Military Hospital</option>
+                                    <option value="sandeman">Sandeman Hospital</option>
+                                    <option value="children">Children Hospital</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="empSalary"><i class="fas fa-money-bill"></i> Basic Salary (PKR) *</label>
+                                <input type="number" id="empSalary" class="form-control" placeholder="Enter basic salary" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="empCNIC"><i class="fas fa-id-card"></i> CNIC *</label>
+                                <input type="text" id="empCNIC" class="form-control" placeholder="XXXXX-XXXXXXX-X" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="empContact"><i class="fas fa-phone"></i> Contact Number *</label>
+                                <input type="tel" id="empContact" class="form-control" placeholder="03XX-XXXXXXX" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Add Employee
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Employee Attendance Sync -->
+                <div class="module-container">
+                    <div class="module-header">
+                        <div class="module-title">
+                            <i class="fas fa-sync-alt"></i>
+                            <span>Hospital Attendance Integration</span>
+                        </div>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-sync"></i> Sync All Hospitals
+                        </button>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Hospital</th>
+                                <th>Total Staff</th>
+                                <th>Present Today</th>
+                                <th>Absent</th>
+                                <th>Sync Status</th>
+                                <th>Last Synced</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bolan Medical Complex</td>
+                                <td>350</td>
+                                <td>325</td>
+                                <td>25</td>
+                                <td><span class="status-badge status-approved">Synced</span></td>
+                                <td>Today, 10:30 AM</td>
+                            </tr>
+                            <tr>
+                                <td>Combined Military Hospital</td>
+                                <td>280</td>
+                                <td>265</td>
+                                <td>15</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>Yesterday, 4:45 PM</td>
+                            </tr>
+                            <tr>
+                                <td>Sandeman Hospital</td>
+                                <td>220</td>
+                                <td>205</td>
+                                <td>15</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>Yesterday, 4:45 PM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASSET MANAGEMENT CONTENT -->
+        <div id="assets" class="main-content">
+            <div class="module-container">
+                <div class="module-header">
+                    <div class="module-title">
+                        <i class="fas fa-laptop-medical"></i>
+                        <span>Asset Management System</span>
+                    </div>
+                    <div class="btn btn-primary" onclick="addAsset()">
+                        <i class="fas fa-plus"></i> Add Asset
+                    </div>
+                </div>
+
+                <!-- Add Asset Form -->
+                <div class="form-container">
+                    <div class="form-header">
+                        <div class="form-title">
+                            <i class="fas fa-box-open"></i>
+                            <span>Add New Asset</span>
+                        </div>
+                        <div class="unique-id">BMC-AST-NEW-001</div>
+                    </div>
+                    
+                    <form onsubmit="event.preventDefault(); submitAsset();">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="assetName"><i class="fas fa-tag"></i> Asset Name *</label>
+                                <input type="text" id="assetName" class="form-control" placeholder="Asset name/description" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="assetCategory"><i class="fas fa-list"></i> Category *</label>
+                                <select id="assetCategory" class="form-control" required>
+                                    <option value="">Select Category</option>
+                                    <option value="medical">Medical Equipment</option>
+                                    <option value="lab">Lab Equipment</option>
+                                    <option value="it">IT Equipment</option>
+                                    <option value="furniture">Furniture</option>
+                                    <option value="vehicle">Vehicle</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="assetSerial"><i class="fas fa-barcode"></i> Serial Number *</label>
+                                <input type="text" id="assetSerial" class="form-control" placeholder="Unique serial number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="assetLocation"><i class="fas fa-map-marker-alt"></i> Location *</label>
+                                <select id="assetLocation" class="form-control" required>
+                                    <option value="">Select Location</option>
+                                    <option value="anatomy_lab">Anatomy Lab</option>
+                                    <option value="physiology_lab">Physiology Lab</option>
+                                    <option value="library">Library</option>
+                                    <option value="admin_block">Administration Block</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="assetValue"><i class="fas fa-money-bill"></i> Value (PKR) *</label>
+                                <input type="number" id="assetValue" class="form-control" placeholder="Asset value in PKR" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="purchaseDate"><i class="fas fa-calendar"></i> Purchase Date *</label>
+                                <input type="date" id="purchaseDate" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="vendor"><i class="fas fa-store"></i> Vendor</label>
+                                <input type="text" id="vendor" class="form-control" placeholder="Supplier/vendor name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="warranty"><i class="fas fa-shield-alt"></i> Warranty Period</label>
+                                <select id="warranty" class="form-control">
+                                    <option value="">Select Warranty</option>
+                                    <option value="6">6 Months</option>
+                                    <option value="12">1 Year</option>
+                                    <option value="24">2 Years</option>
+                                    <option value="36">3 Years</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Add Asset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Asset Inventory -->
+                <div class="module-container">
+                    <div class="module-header">
+                        <div class="module-title">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Asset Inventory</span>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search assets...">
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Asset ID</th>
+                                <th>Asset Name</th>
+                                <th>Category</th>
+                                <th>Serial No</th>
+                                <th>Location</th>
+                                <th>Value (PKR)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>BMC-AST-001</td>
+                                <td>Microscope (Olympus)</td>
+                                <td>Lab Equipment</td>
+                                <td>OLY-2023-001</td>
+                                <td>Anatomy Lab</td>
+                                <td>PKR 450,000</td>
+                                <td><span class="status-badge status-approved">In Use</span></td>
+                            </tr>
+                            <tr>
+                                <td>BMC-AST-002</td>
+                                <td>ECG Machine</td>
+                                <td>Medical Equipment</td>
+                                <td>ECG-2023-002</td>
+                                <td>Medicine Ward</td>
+                                <td>PKR 850,000</td>
+                                <td><span class="status-badge status-pending">Maintenance</span></td>
+                            </tr>
+                            <tr>
+                                <td>BMC-AST-003</td>
+                                <td>Projector (Epson)</td>
+                                <td>IT Equipment</td>
+                                <td>EPS-2023-003</td>
+                                <td>Lecture Hall 1</td>
+                                <td>PKR 120,000</td>
+                                <td><span class="status-badge status-approved">Available</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-university"></i> Bolan Medical College</h4>
+                <ul>
+                    <li><a href="#">About BMC</a></li>
+                    <li><a href="#">History & Heritage</a></li>
+                    <li><a href="#">Vision & Mission</a></li>
+                    <li><a href="#">Administration</a></li>
+                    <li><a href="#">Accreditations</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-graduation-cap"></i> Academics</h4>
+                <ul>
+                    <li><a href="#">MBBS Program</a></li>
+                    <li><a href="#">BDS Program</a></li>
+                    <li><a href="#">Nursing Programs</a></li>
+                    <li><a href="#">Postgraduate</a></li>
+                    <li><a href="#">Continuing Education</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-h-square"></i> Hospitals</h4>
+                <ul>
+                    <li><a href="#">Bolan Medical Complex</a></li>
+                    <li><a href="#">CMH Quetta</a></li>
+                    <li><a href="#">Sandeman Hospital</a></li>
+                    <li><a href="#">Children Hospital</a></li>
+                    <li><a href="#">Affiliated Hospitals</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4><i class="fas fa-headset"></i> Contact & Support</h4>
+                <ul>
+                    <li><i class="fas fa-phone"></i> +92-81-9213070</li>
+                    <li><i class="fas fa-fax"></i> +92-81-9213071</li>
+                    <li><i class="fas fa-envelope"></i> principal@bmc.edu.pk</li>
+                    <li><i class="fas fa-map-marker-alt"></i> BMCH Complex Brewery Road, Quetta</li>
+                    <li><a href="#">Technical Support</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © 2023 Bolan Medical College, Quetta. All Rights Reserved. | This system is property of Bolan Medical College Administration.
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                
+                // Update active tab
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Show target content
+                document.querySelectorAll('.main-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Form Functions
+        function togglePMDCField() {
+            const staffType = document.getElementById('staffType').value;
+            const pmdcField = document.getElementById('pmdcField');
+            if (staffType === 'doctor') {
+                pmdcField.style.display = 'block';
+                document.getElementById('pmdcNumber').required = true;
+            } else {
+                pmdcField.style.display = 'none';
+                document.getElementById('pmdcNumber').required = false;
+            }
+        }
+
+        // Generate IDs
+        function generateStudentId() {
+            const year = new Date().getFullYear();
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `BMC-STU-${year}-${random}`;
+        }
+
+        function generateStaffId() {
+            const year = new Date().getFullYear();
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `BMC-EMP-${year}-${random}`;
+        }
+
+        // Form Submission Functions
+        function saveStudent() {
+            const studentId = generateStudentId();
+            document.getElementById('studentIdDisplay').textContent = studentId;
+            alert(`Student registered successfully!\nStudent ID: ${studentId}\n\nRecord has been saved to BMC database. Roll number will be assigned after fee submission.`);
+            document.getElementById('studentForm').reset();
+        }
+
+        function saveStaff() {
+            const staffId = generateStaffId();
+            document.getElementById('staffIdDisplay').textContent = staffId;
+            alert(`Staff registered successfully!\nEmployee ID: ${staffId}\n\nStaff record has been saved. HR will process further documentation.`);
+            document.getElementById('teacherForm').reset();
+        }
+
+        function submitAdmission() {
+            alert('Admission application submitted successfully!\n\nApplication will be reviewed and merit position will be assigned based on MDCAT and F.Sc scores.');
+        }
+
+        function submitRoomAllocation() {
+            alert('Room allocated successfully!\n\nRoom allocation details have been saved. Student can move into the hostel after fee payment.');
+        }
+
+        function submitFeeChallan() {
+            alert('Fee challan generated successfully!\n\nChallan has been saved. Student can pay the fee through any branch of designated bank.');
+        }
+
+        function submitEmployee() {
+            alert('Employee added successfully!\n\nEmployee record has been saved to HR database. Attendance tracking will start from next working day.');
+        }
+
+        function submitAsset() {
+            alert('Asset registered successfully!\n\nAsset details have been saved to inventory. Asset tracking barcode will be generated.');
+        }
+
+        // Reset Forms
+        function resetForm(formId) {
+            document.getElementById(formId).reset();
+            alert('Form has been reset.');
+        }
+
+        // Quick Actions
+        function showSection(section) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.main-content').forEach(content => content.classList.remove('active'));
+            
+            document.querySelector(`[data-target="${section}"]`).classList.add('active');
+            document.getElementById(section).classList.add('active');
+        }
+
+        function newAdmission() {
+            showSection('admissions');
+        }
+
+        function allocateRoom() {
+            showSection('hostel');
+        }
+
+        function generateChallan() {
+            showSection('fees');
+        }
+
+        function addEmployee() {
+            showSection('hr');
+        }
+
+        function addAsset() {
+            showSection('assets');
+        }
+
+        // Attendance QR Scanner
+        let scanCount = 0;
+        let scanInterval;
+        
+        function startQRScanner() {
+            showSection('attendance');
+            document.getElementById('qrScanner').style.display = 'block';
+            scanCount = 0;
+            document.getElementById('scannedCount').textContent = scanCount;
+            
+            // Simulate scanning
+            scanInterval = setInterval(() => {
+                scanCount++;
+                document.getElementById('scannedCount').textContent = scanCount;
+                
+                if (scanCount >= 50) {
+                    clearInterval(scanInterval);
+                    alert('Attendance marked for 50 students successfully!');
+                }
+            }, 200);
+        }
+        
+        function stopQRScanner() {
+            document.getElementById('qrScanner').style.display = 'none';
+            if (scanInterval) {
+                clearInterval(scanInterval);
+            }
+            alert(`Attendance scanning stopped. ${scanCount} students marked present.`);
+        }
+
+        // Set current date in forms
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                if (!input.value && input.id !== 'studentDOB') {
+                    input.value = today;
+                }
+            });
+
+            // Set default DOB for students (18 years ago)
+            const defaultDOB = new Date();
+            defaultDOB.setFullYear(defaultDOB.getFullYear() - 18);
+            const studentDOB = document.getElementById('studentDOB');
+            if (studentDOB) {
+                studentDOB.value = defaultDOB.toISOString().split('T')[0];
+            }
+
+            // Set default joining date for staff (today)
+            const joiningDate = document.getElementById('joiningDate');
+            if (joiningDate) {
+                joiningDate.value = today;
+            }
+        });
+    </script>
+</body>
+</html>
